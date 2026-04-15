@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Yana ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #ffdde1, #1d837e);
+    text-align: center;
+    overflow-x: hidden;
+    animation: fadeIn 2s ease-in;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+.container {
+    padding: 20px;
+}
+
+h1 {
+    color: #0c597c;
+    font-size: 1.8em;
+}
+
+.yana-name {
+    color: #ff48b9;
+    animation: glow 60s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px #89CFF0; }
+    to { text-shadow: 0 0 20px #89CFF0; }
+}
+
+.message-box {
+    background: rgba(255,255,255,0.95);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    margin: auto;
+    max-width: 800px;
+}
+
+.images img {
+    width: 45%;
+    max-width: 200px;
+    border-radius: 15px;
+    margin: 5px;
+}
+
+video {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 15px;
+    margin-top: 15px;
+}
+
+#typeText {
+    font-size: 1em;
+    line-height: 1.7;
+    margin-top: 20px;
+    white-space: pre-line;
+}
+
+button {
+    background-color: #2da9b9;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 25px;
+    margin: 10px;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Timeline */
+.timeline {
+    margin-top: 30px;
+    text-align: left;
+}
+
+.timeline-item {
+    background: #31afb8;
+    padding: 10px;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    animation: floatUp 60s linear infinite;
+}
+
+@keyframes floatUp {
+    from {transform: translateY(100vh);}
+    to {transform: translateY(-10vh); opacity: 0;}
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    h1 { font-size: 1.4em; }
+    .images img { width: 90%; }
+}
+</style>
+</head>
+
+<body onclick="startMusic()">
+
+<div class="container">
+
+<h1><span class="yana-name">Yana</span>, I'm Truly Sorry for how I have brought disrepute to our relationship and for breaking it...</h1>
+
+<div class="message-box">
+
+<!-- IMAGES -->
+<div class="images">
+    <img src="pm1.jpg">
+    <img src="pm2.jpg">
+</div>
+
+<!-- MESSAGE -->
+<div id="typeText"></div>
+
+<button onclick="showAll()">Click this, my love ❤️</button>
+
+<!-- EXTRA -->
+<div id="extra" class="hidden">
+
+<p>
+I love you endlessly, Yana. I am willing and fully committed to growing, changing, and becoming better for you and for us. ❤️ 
+I don’t want to lose you now or ever. I already let that happen once and I know that it is not something that I want to ever experience again. 
+I will not give up you or us at any time and I'll keep on fighting for you my love because you are worth it and I won't let my foolish and immature desicion making come to cause harm to you and our relationship ever again. 
+I am willing and commited to grow, to change, and to fight for us because you are worth everything to me and our journey so far has been so beautiful and very deep and emotional , and I won't ever let that go to waste for anything in the world. ❤️
+</p>
+
+<!-- VIDEO SLIDESHOW -->
+ <div class="video-container"> 
+    <video id="videoPlayer" autoplay muted loop playsinline controls> 
+        <source= ["vid3.mp4", "vid2.mp4", "vid1.mp4"] type="video/mp4"> 
+    </video> 
+</div>
+
+<!-- TIMELINE -->
+<div class="timeline">
+    <h2>Our Journey ❤️</h2>
+
+    <div class="timeline-item">💫 The day we met — everything changed</div>
+    <div class="timeline-item">😊 Our happiest memories together</div>
+    <div class="timeline-item">💔 The moment I hurt you — and I regret it deeply</div>
+    <div class="timeline-item">💙 I will always choose you and to fight for us</div>
+    <div class="timeline-item">✨ Our future and relationship is stronger, better, together</div>
+</div>
+
+<h2>Yana… will you forgive me? 💙</h2>
+
+<button onclick="yes()">Yes ❤️</button>
+<button id="noBtn" onmouseover="moveNo()">No 😢</button>
+
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+</div>
+
+<script>
+// TYPEWRITER
+const text = `Yana… I’ve taken time to really sit with what I did, and I need you to know this apology comes from a deep and honest place in my heart. 
+
+I truly sorry for being rude and mean to you, as well as letting our relationship take a fall and not taking accountability soon enough. 
+
+You deserve love, patience, and softness at all times… and I failed you in that moment. I regret it more than I can fully express. 
+
+I take full responsibility. No excuses. I was wrong, and I regret it deeply. I miss us… our peace, your smile, your presence. 
+
+And more than just saying sorry, I want to do better. I want to grow, to be more understanding, more patient, and more intentional with how I treat you and how my actions support all of my words going forward in our relationship my princess! 
+
+I want to love you the right way the way you deserve. I miss our peace. I miss your beautiful smile, your energy, your presence. 
+
+And I am asking you, genuinely… please give me the chance to fix what I broke and rebuild something even stronger. I know that it won't be the same anymore but together we can make it better and greater than it ever was my Princess.`;
+
+let i = 0;
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("typeText").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 30);
+    }
+}
+typeWriter();
+
+// SHOW
+function showAll() {
+    document.getElementById("extra").style.display = "block";
+}
+
+// YES
+function yes() {
+    alert("Thank you my love ❤️ I promise to do better.");
+}
+
+// NO BUTTON ESCAPE
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    btn.style.position = "absolute";
+    btn.style.top = Math.random() * window.innerHeight + "px";
+    btn.style.left = Math.random() * window.innerWidth + "px";
+}
+
+// MUSIC FADE-IN
+let musicStarted = false;
+function startMusic() {
+    if (musicStarted) return;
+    musicStarted = true;
+
+    const audio = document.getElementById("music");
+    audio.volume = 0;
+    audio.play().catch(() => {});
+
+    let vol = 0;
+    const fade = setInterval(() => {
+        if (vol < 1) {
+            vol += 0.02;
+            audio.volume = vol;
+        } else {
+            clearInterval(fade);
+        }
+    }, 200);
+}
+
+const videos = ["vid1.mp4", "vid2.mp4", "vid3.mp4"];
+let currentVideo = 0;
+
+// HEARTS
+setInterval(() => {
+    currentVideo = (currentVideo + 1) % videos.length;
+    const player = document.getElementById("videoPlayer");
+    player.src = videos[currentVideo];
+}, 5000);
+
+// HEARTS
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
